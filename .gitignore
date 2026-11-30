@@ -22,3 +22,4 @@ google-services.json
 # Temporary files
 *.log
 .DS_Store
+app/google-services.json
