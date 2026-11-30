@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Styles de composants (Lot 4 – amélioration du design). Brancher ici = cohérence sur tous les écrans, clair et sombre :
+         toutes les couleurs sont des attributs de thème (jamais de littéral), donc le mode sombre suit automatiquement. -->
+
+    <!-- Carte : fond « surface », filet fin, aucune ombre, coins 16 dp (au lieu du gris « Filled » selon la version de Material). -->
+    <style name="Widget.Campus.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Campus.Medium</item>
+    </style>
+
+    <!-- Boutons : coins 12 dp, hauteur tactile 48 dp. -->
+    <style name="Widget.Campus.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Campus.Small</item>
+    </style>
+    <style name="Widget.Campus.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Campus.Small</item>
+        <!-- colorOutline (#E2E8F0 sur blanc) = 1,2:1 : trait invisible pour un composant interactif (WCAG 1.4.11 : 3:1 minimum). Vert EMSI : 6,9:1 clair / 10:1 sombre. -->
+        <item name="strokeColor">?attr/colorPrimary</item>
+    </style>
+
+    <!-- Champs de formulaire : coins 12 dp. -->
+    <style name="Widget.Campus.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <!-- Barre du bas : fond surface, indicateur vert EMSI clair, icône/libellé actifs en vert, inactifs en gris. -->
+    <style name="Widget.Campus.BottomNavigationView" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">?attr/colorSurface</item>
+        <item name="itemIconTint">@color/nav_item_color</item>
+        <item name="itemTextColor">@color/nav_item_color</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.Campus.BottomNavigationView.ActiveIndicator</item>
+        <item name="elevation">3dp</item>
+    </style>
+    <style name="Widget.Campus.BottomNavigationView.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">?attr/colorPrimaryContainer</item>
+    </style>
+</resources>

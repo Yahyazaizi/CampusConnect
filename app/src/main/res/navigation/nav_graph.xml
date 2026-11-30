@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Graphe de navigation (remplace le NavHost Compose de MainScaffold.kt) : 19 destinations, toutes des Fragments Java de
+     com.campusconnect.app.ui. Départ : homeFragment. Chaque destination a un lien profond interne campusconnect://app/<route>
+     (les écrans naviguent par URI via Routes.java) ; l'argument {id} est de type string. Aucun intent-filter du manifeste n'expose
+     ces liens à d'autres applications (volontaire). Vérifié statiquement (classes, arguments, liens) ; exécution réelle non testée. -->
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph" app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/conversationsFragment" android:name="com.campusconnect.app.ui.ConversationsFragment"
+        android:label="chat">
+        <deepLink app:uri="campusconnect://app/chat" />
+    </fragment>
+    <fragment
+        android:id="@+id/chatFragment" android:name="com.campusconnect.app.ui.ChatFragment" android:label="chat/general">
+        <deepLink app:uri="campusconnect://app/chat/general" />
+    </fragment>
+    <fragment
+        android:id="@+id/newConversationFragment" android:name="com.campusconnect.app.ui.NewConversationFragment"
+        android:label="chat/new">
+        <deepLink app:uri="campusconnect://app/chat/new" />
+    </fragment>
+    <fragment
+        android:id="@+id/eventParticipantsFragment" android:name="com.campusconnect.app.ui.EventParticipantsFragment"
+        android:label="event/{id}/participants">
+        <argument android:name="id" app:argType="string" />
+        <deepLink app:uri="campusconnect://app/event/{id}/participants" />
+    </fragment>
+    <fragment
+        android:id="@+id/conversationFragment" android:name="com.campusconnect.app.ui.ConversationFragment"
+        android:label="conversation/{id}">
+        <argument android:name="id" app:argType="string" />
+        <deepLink app:uri="campusconnect://app/conversation/{id}" />
+    </fragment>
+    <fragment
+        android:id="@+id/notificationsFragment" android:name="com.campusconnect.app.ui.NotificationsFragment"
+        android:label="notifications">
+        <deepLink app:uri="campusconnect://app/notifications" />
+    </fragment>
+    <fragment
+        android:id="@+id/eventsFragment" android:name="com.campusconnect.app.ui.EventsFragment" android:label="events">
+        <deepLink app:uri="campusconnect://app/events" />
+    </fragment>
+    <fragment
+        android:id="@+id/eventDetailFragment" android:name="com.campusconnect.app.ui.EventDetailFragment"
+        android:label="event/{id}">
+        <argument android:name="id" app:argType="string" />
+        <deepLink app:uri="campusconnect://app/event/{id}" />
+    </fragment>
+    <fragment
+        android:id="@+id/eventScannerFragment" android:name="com.campusconnect.app.ui.EventScannerFragment"
+        android:label="event/{id}/scan">
+        <argument android:name="id" app:argType="string" />
+        <deepLink app:uri="campusconnect://app/event/{id}/scan" />
+    </fragment>
+    <fragment
+        android:id="@+id/scheduleFragment" android:name="com.campusconnect.app.ui.ScheduleFragment" android:label="schedule">
+        <deepLink app:uri="campusconnect://app/schedule" />
+    </fragment>
+    <fragment
+        android:id="@+id/profileFragment" android:name="com.campusconnect.app.ui.ProfileFragment" android:label="profile">
+        <deepLink app:uri="campusconnect://app/profile" />
+    </fragment>
+    <fragment
+        android:id="@+id/ridesFragment" android:name="com.campusconnect.app.ui.RidesFragment" android:label="rides">
+        <deepLink app:uri="campusconnect://app/rides" />
+    </fragment>
+    <fragment
+        android:id="@+id/assistantFragment" android:name="com.campusconnect.app.ui.AssistantFragment" android:label="ai">
+        <deepLink app:uri="campusconnect://app/ai" />
+    </fragment>
+    <fragment
+        android:id="@+id/jobsFragment" android:name="com.campusconnect.app.ui.JobsFragment" android:label="jobs">
+        <deepLink app:uri="campusconnect://app/jobs" />
+    </fragment>
+    <fragment
+        android:id="@+id/jobDetailFragment" android:name="com.campusconnect.app.ui.JobDetailFragment"
+        android:label="job_detail/{id}">
+        <argument android:name="id" app:argType="string" />
+        <deepLink app:uri="campusconnect://app/job_detail/{id}" />
+    </fragment>
+    <fragment
+        android:id="@+id/homeFragment" android:name="com.campusconnect.app.ui.HomeFragment" android:label="home">
+        <deepLink app:uri="campusconnect://app/home" />
+    </fragment>
+    <fragment
+        android:id="@+id/adminFragment" android:name="com.campusconnect.app.ui.AdminFragment" android:label="admin">
+        <deepLink app:uri="campusconnect://app/admin" />
+    </fragment>
+    <fragment
+        android:id="@+id/announcementsFragment" android:name="com.campusconnect.app.ui.AnnouncementsFragment" android:label="announcements">
+        <deepLink app:uri="campusconnect://app/announcements" />
+    </fragment>
+    <fragment
+        android:id="@+id/announcementDetailFragment" android:name="com.campusconnect.app.ui.AnnouncementDetailFragment" android:label="announcement/{id}">
+        <argument android:name="id" app:argType="string" />
+        <deepLink app:uri="campusconnect://app/announcement/{id}" />
+    </fragment>
+</navigation>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ScheduleScreen.kt : LazyColumn(contentPadding 16 dp, espacement 8 dp). Parties fixes ici ; cartes dynamiques ajoutées dans @id/content. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface" android:clipToPadding="false" android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:padding="16dp" android:showDividers="middle" android:divider="@drawable/space_8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/back" style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:contentDescription="@string/action_back" app:icon="@drawable/ic_arrow_back" />
+            <TextView
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/sch_title"
+                android:textAppearance="@style/TextAppearance.Campus.HeadlineSmall" android:textColor="?attr/colorOnSurface" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/toggleSettings" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/adminCard" style="@style/Widget.Campus.Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" app:cardCornerRadius="12dp">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
+                <TextView
+                    android:id="@+id/adminMessage" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/adminOk" style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sch_ok" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/filterSummary" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" />
+
+        <!-- FilterCard -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/filterCard" style="@style/Widget.Campus.Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" app:cardCornerRadius="12dp">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="12dp" android:showDividers="middle"
+                android:divider="@drawable/space_8dp">
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sch_filters"
+                    android:textAppearance="@style/TextAppearance.Campus.TitleSmall" android:textColor="?attr/colorOnSurface" />
+                <TextView
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sch_filters_hint"
+                    android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" />
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Campus.TextInputLayout"
+                    android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/sch_f_filiere">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/filterFiliere" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="text" android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:baselineAligned="false" android:orientation="horizontal">
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Campus.TextInputLayout"
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:hint="@string/sch_f_annee">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/filterAnnee" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="number" android:maxLines="1" android:maxLength="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <Space android:layout_width="8dp" android:layout_height="wrap_content" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/Widget.Campus.TextInputLayout"
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:hint="@string/sch_f_groupe">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/filterGroupe" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:inputType="text" android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/filterReset" style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sch_f_reset" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- RemindersCard -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/remindersCard" style="@style/Widget.Campus.Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" app:cardCornerRadius="12dp">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="12dp" android:showDividers="middle"
+                android:divider="@drawable/space_8dp">
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal">
+                    <LinearLayout
+                        android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="@string/sch_reminders"
+                            android:textAppearance="@style/TextAppearance.Campus.TitleSmall" android:textColor="?attr/colorOnSurface" />
+                        <TextView
+                            android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="@string/sch_reminders_hint"
+                            android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" />
+                    </LinearLayout>
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/remindersSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:contentDescription="@string/sch_reminders" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/leadRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone">
+                    <TextView
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp" android:text="@string/sch_before"
+                        android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/leadChips" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        app:chipSpacingHorizontal="8dp" app:selectionRequired="true" app:singleSelection="true" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tabs" android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:tabGravity="fill" app:tabMaxWidth="0dp" app:tabMode="fixed" />
+
+        <!-- Contenu dynamique de l'onglet (états, cartes, vues Jour / Semaine / Examens) -->
+        <LinearLayout
+            android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:showDividers="middle" android:divider="@drawable/space_8dp" />
+
+        <LinearLayout
+            android:id="@+id/adminActions" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:visibility="gone">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/addCourse" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/sch_add_course" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/addExam" style="@style/Widget.Campus.Button.Outlined"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp"
+                android:text="@string/sch_add_exam" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

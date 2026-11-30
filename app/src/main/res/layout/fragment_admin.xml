@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AdminScreen.kt : en-tête « ← Retour » + titre, puis la section courante (hub, tableau de bord, listes, utilisateurs, audit, contenus). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/colorSurface">
+    <LinearLayout
+        android:id="@+id/denied" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center" android:orientation="vertical" android:padding="24dp" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_denied_title"
+            android:textAppearance="@style/TextAppearance.Campus.HeadlineSmall" android:textColor="?attr/colorOnSurface" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="8dp" android:paddingBottom="8dp"
+            android:text="@string/admin_denied_text" android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/deniedBack" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/action_back" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+            android:orientation="horizontal" android:padding="8dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/back" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_back" />
+            <TextView
+                android:id="@+id/title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Campus.TitleLarge" android:textColor="?attr/colorOnSurface" />
+        </LinearLayout>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <include android:id="@+id/paneHub" layout="@layout/admin_pane_hub" />
+            <include android:id="@+id/paneDashboard" layout="@layout/admin_pane_dashboard" />
+            <include android:id="@+id/paneRows" layout="@layout/admin_pane_rows" />
+            <include android:id="@+id/paneUsers" layout="@layout/admin_pane_users" />
+            <include android:id="@+id/paneAudit" layout="@layout/admin_pane_audit" />
+            <include android:id="@+id/paneContent" layout="@layout/admin_pane_content" />
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

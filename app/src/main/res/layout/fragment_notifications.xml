@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NotificationsScreen.kt : en-tête, filtres par type, liste groupée par jour, état vide. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface" android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="20dp" android:paddingTop="16dp" android:paddingEnd="20dp" android:paddingBottom="16dp">
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/notifications_title"
+                    android:textAppearance="@style/TextAppearance.Campus.HeadlineLarge" android:textColor="?attr/colorOnSurface" />
+                <TextView
+                    android:id="@+id/newBadge" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp" android:background="@drawable/bg_pill_error_container"
+                    android:paddingStart="8dp" android:paddingTop="2dp" android:paddingEnd="8dp" android:paddingBottom="2dp"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelSmall" android:textStyle="bold"
+                    android:textColor="?attr/colorOnErrorContainer" android:visibility="gone" />
+            </LinearLayout>
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/notifications_subtitle"
+                android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+        <ImageButton
+            android:id="@+id/markAll" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/notifications_mark_all"
+            android:src="@drawable/ic_check_circle" app:tint="@color/emsi_primary_green" android:visibility="gone" />
+    </LinearLayout>
+    <HorizontalScrollView
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:clipToPadding="false" android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingBottom="12dp"
+        android:scrollbars="none">
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/filters" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            app:chipSpacingHorizontal="8dp" app:singleLine="true" />
+    </HorizontalScrollView>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:paddingStart="20dp" android:paddingTop="8dp"
+            android:paddingEnd="20dp" android:paddingBottom="8dp" />
+        <LinearLayout
+            android:id="@+id/emptyBox" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:gravity="center" android:orientation="vertical" android:padding="32dp" android:visibility="gone">
+            <ImageView
+                android:layout_width="56dp" android:layout_height="56dp"
+                android:importantForAccessibility="no" android:src="@drawable/ic_notifications" app:tint="?attr/colorOutline" />
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:text="@string/notifications_empty_title"
+                android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface" />
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/notifications_empty_hint"
+                android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

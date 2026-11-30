@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thème des écrans en Vues (Lot 4). Rôles de couleur identiques à Theme.kt (clair).
+         Les rôles NON fournis par Theme.kt gardent les valeurs par défaut Material3 (comme Compose). -->
+    <style name="Theme.CampusConnect.Views" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+        <item name="colorTertiary">@color/tertiary</item>
+        <item name="colorOnTertiary">@color/on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/on_tertiary_container</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/on_background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/on_error_container</item>
+        <item name="colorOutlineVariant">#CAC4D0</item>
+        <item name="colorSurfaceInverse">#322F35</item>
+        <item name="colorOnSurfaceInverse">#F5EFF7</item>
+        <item name="colorPrimaryInverse">#D0BCFF</item>
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.Campus.ExtraSmall</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Campus.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Campus.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Campus.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Campus.ExtraLarge</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Campus.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Campus.DisplayMedium</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Campus.HeadlineLarge</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Campus.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Campus.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Campus.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Campus.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Campus.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Campus.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Campus.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Campus.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Campus.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Campus.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Campus.LabelSmall</item>
+        <!-- Styles de composants (styles_campus.xml) -->
+        <item name="materialCardViewStyle">@style/Widget.Campus.Card</item>
+        <item name="materialButtonStyle">@style/Widget.Campus.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Campus.Button.Outlined</item>
+        <item name="textInputOutlinedStyle">@style/Widget.Campus.TextInputLayout</item>
+        <item name="bottomNavigationStyle">@style/Widget.Campus.BottomNavigationView</item>
+    </style>
+</resources>

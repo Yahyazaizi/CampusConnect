@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JobsScreen.kt : en-tête, recherche, filtres par catégorie, liste d'offres (ou état vide). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface" android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+        android:orientation="horizontal" android:paddingStart="20dp" android:paddingTop="16dp"
+        android:paddingEnd="20dp" android:paddingBottom="16dp">
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/jobs_title"
+                android:textAppearance="@style/TextAppearance.Campus.HeadlineLarge" android:textColor="?attr/colorOnSurface" />
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/jobs_subtitle"
+                android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+        <ImageButton
+            android:id="@+id/bookmarksOnly" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_marginStart="8dp" android:contentDescription="@string/jobs_bookmarks"
+            android:src="@drawable/ic_bookmark_border" />
+    </LinearLayout>
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/searchLayout" style="@style/Widget.Campus.TextInputLayout"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="20dp" android:layout_marginTop="4dp" android:layout_marginEnd="20dp"
+        android:layout_marginBottom="4dp" app:boxCornerRadiusBottomEnd="16dp" app:boxCornerRadiusBottomStart="16dp"
+        app:boxCornerRadiusTopEnd="16dp" app:boxCornerRadiusTopStart="16dp"
+        app:boxStrokeColor="@color/job_search_stroke" app:placeholderText="@string/jobs_search_hint"
+        app:startIconDrawable="@drawable/ic_search" app:startIconTint="?attr/colorPrimary">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:inputType="text" android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <HorizontalScrollView
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/categories" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingStart="20dp" android:paddingTop="8dp" android:paddingEnd="20dp" android:paddingBottom="8dp"
+            app:chipSpacingHorizontal="8dp" app:singleLine="true" app:singleSelection="true" />
+    </HorizontalScrollView>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:paddingStart="20dp" android:paddingTop="8dp"
+            android:paddingEnd="20dp" android:paddingBottom="8dp" />
+        <LinearLayout
+            android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:gravity="center" android:orientation="vertical" android:padding="32dp" android:visibility="gone">
+            <ImageView
+                android:layout_width="56dp" android:layout_height="56dp" android:importantForAccessibility="no"
+                android:src="@drawable/ic_work" app:tint="?attr/colorOutline" />
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+                android:text="@string/jobs_empty_title"
+                android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface" />
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/jobs_empty_hint"
+                android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurfaceVariant" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AnnouncementDetailScreen : en-tête (retour, titre, favori), message admin, contenu défilant, actions. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/colorSurface"
+    android:divider="@drawable/space_8dp" android:orientation="vertical" android:padding="16dp" android:showDividers="middle">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/back" style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:contentDescription="@string/action_back" app:icon="@drawable/ic_arrow_back" />
+        <TextView
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/ann_detail_title"
+            android:textAppearance="@style/TextAppearance.Campus.HeadlineSmall" android:textColor="?attr/colorOnSurface" />
+        <ImageButton
+            android:id="@+id/favorite" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" app:tint="?attr/colorOnSurface" android:visibility="gone" />
+    </LinearLayout>
+    <TextView android:id="@+id/adminMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorPrimary" android:visibility="gone" />
+    <TextView android:id="@+id/missing" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" android:text="@string/ann_missing" android:visibility="gone" />
+    <ProgressBar
+        android:id="@+id/loading" style="?android:attr/progressBarStyle"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+        android:layout_margin="32dp" android:visibility="gone" />
+    <ScrollView
+        android:id="@+id/contentScroll" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:visibility="gone">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/space_6dp"
+            android:orientation="vertical" android:showDividers="middle">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/space_h8dp"
+                android:orientation="horizontal" android:showDividers="middle">
+                <TextView android:id="@+id/category" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelLarge" android:textColor="?attr/colorPrimary" />
+                <TextView android:id="@+id/priority" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelLarge" android:textColor="?attr/colorError" android:textStyle="bold" />
+                <TextView android:id="@+id/expired" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ann_expired"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelLarge" android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.HeadlineSmall" android:textColor="?attr/colorOnSurface" />
+            <TextView android:id="@+id/published" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" />
+            <TextView android:id="@+id/modified" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" android:visibility="gone" />
+            <TextView android:id="@+id/validUntil" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" android:visibility="gone" />
+            <TextView android:id="@+id/body" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" android:paddingTop="8dp" />
+        </LinearLayout>
+    </ScrollView>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/markUnread" style="@style/Widget.Campus.Button.Outlined"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ann_mark_unread" android:visibility="gone" />
+    <LinearLayout
+        android:id="@+id/adminActions" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:divider="@drawable/space_h8dp" android:orientation="horizontal" android:showDividers="middle" android:visibility="gone">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/edit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_edit" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/delete" style="@style/Widget.Campus.Button.Outlined"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_delete" />
+    </LinearLayout>
+</LinearLayout>

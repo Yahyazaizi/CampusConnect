@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OutlinedTextFieldDefaults.colors(focusedBorderColor = EmsiPrimaryGreen, unfocusedBorderColor = outline 50 %) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="@color/emsi_primary_green" />
+    <item android:alpha="0.5" android:color="?attr/colorOutline" />
+</selector>

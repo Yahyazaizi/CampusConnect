@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ConversationsScreen.kt : onglet « Chat » (salon général + conversations privées). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/colorSurface">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingStart="16dp" android:paddingTop="16dp" android:paddingEnd="16dp" android:paddingBottom="8dp"
+            android:text="@string/conversations_title"
+            android:textAppearance="@style/TextAppearance.Campus.HeadlineSmall" android:textColor="?attr/colorOnSurface" />
+        <LinearLayout
+            android:id="@+id/general" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true"
+            android:gravity="center_vertical" android:orientation="horizontal"
+            android:paddingStart="16dp" android:paddingTop="10dp" android:paddingEnd="16dp" android:paddingBottom="10dp">
+            <FrameLayout
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:background="@drawable/bg_circle_primary_container">
+                <ImageView
+                    android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center"
+                    android:importantForAccessibility="no" android:src="@drawable/ic_groups"
+                    app:tint="?attr/colorOnSurface" />
+            </FrameLayout>
+            <LinearLayout
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" android:orientation="vertical">
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/conversations_general_title"
+                    android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface" />
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/conversations_general_subtitle"
+                    android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+        </LinearLayout>
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <ProgressBar
+                android:id="@+id/loading" style="?android:attr/progressBarStyle"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center" android:visibility="gone" />
+            <LinearLayout
+                android:id="@+id/errorBox" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp" android:visibility="gone">
+                <TextView
+                    android:id="@+id/error" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorError" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/retry" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/state_retry" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/emptyBox" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="24dp" android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp" android:text="@string/conversations_empty_title"
+                    android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface" />
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/conversations_empty_hint"
+                    android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent"
+                android:clipToPadding="false" android:paddingBottom="88dp" />
+        </FrameLayout>
+    </LinearLayout>
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/newChat" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end" android:layout_margin="16dp"
+        android:text="@string/conversations_new" app:icon="@drawable/ic_add" />
+</FrameLayout>

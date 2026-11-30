@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EventsScreen.HistoryList (une carte par inscription) ; carte désactivée si l'événement n'existe plus. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card" style="@style/Widget.Campus.Card"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:clickable="true" android:focusable="true" app:cardCornerRadius="16dp">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <TextView
+                android:id="@+id/title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface" />
+            <TextView
+                android:id="@+id/badge" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" android:paddingStart="10dp" android:paddingTop="4dp"
+                android:paddingEnd="10dp" android:paddingBottom="4dp"
+                android:textAppearance="@style/TextAppearance.Campus.LabelMedium" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+        <TextView
+            android:id="@+id/location" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+        <TextView
+            android:id="@+id/attended" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Campus.LabelMedium" android:textColor="?attr/colorOnSurface" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

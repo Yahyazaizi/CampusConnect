@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EventDetailScreen.kt : colonne défilante, padding 16 dp, espacement 12 dp entre blocs visibles (divider transparent). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/colorSurface">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:divider="@drawable/space_12dp" android:orientation="vertical" android:padding="16dp"
+        android:showDividers="middle">
+        <include android:id="@+id/header" layout="@layout/view_back_header" />
+
+        <ProgressBar
+            android:id="@+id/loading" style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal" android:visibility="gone" />
+        <TextView
+            android:id="@+id/notFound" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/event_detail_not_found"
+            android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface"
+            android:visibility="gone" />
+
+        <!-- Informations -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/infoCard" style="@style/Widget.Campus.Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" app:cardCornerRadius="16dp">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:divider="@drawable/space_6dp" android:orientation="vertical" android:padding="12dp"
+                android:showDividers="middle">
+                <TextView
+                    android:id="@+id/phaseChip" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingStart="10dp" android:paddingTop="4dp" android:paddingEnd="10dp" android:paddingBottom="4dp"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelMedium" />
+                <TextView
+                    android:id="@+id/when" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+                <TextView
+                    android:id="@+id/location" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+                <TextView
+                    android:id="@+id/organizer" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+                <TextView
+                    android:id="@+id/capacity" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Campus.TitleSmall" android:textColor="?attr/colorOnSurface" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/capacityBar" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:max="1000" />
+                <TextView
+                    android:id="@+id/seats" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelMedium" android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <TextView
+            android:id="@+id/description" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface"
+            android:visibility="gone" />
+
+        <!-- Mon inscription -->
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/divider1" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/myRegistrationTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/event_detail_my_registration"
+            android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/attendedText" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/event_detail_attended"
+            android:textAppearance="@style/TextAppearance.Campus.TitleSmall" android:visibility="gone" />
+        <TextView
+            android:id="@+id/registeredText" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/event_detail_registered"
+            android:textAppearance="@style/TextAppearance.Campus.TitleSmall" android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/showQr" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/event_detail_show_qr" android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/cancelWrap" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/cancelRegistration" style="@style/Widget.Campus.Button.Outlined"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/event_detail_cancel_registration" />
+            <ProgressBar
+                android:id="@+id/cancelProgress" style="?android:attr/progressBarStyleSmall"
+                android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="center"
+                android:elevation="4dp" android:indeterminateTint="?attr/colorPrimary" android:visibility="gone" />
+        </FrameLayout>
+        <TextView
+            android:id="@+id/cancelClosed" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/event_detail_cancel_closed"
+            android:textAppearance="@style/TextAppearance.Campus.LabelMedium" android:textColor="?attr/colorOnSurface"
+            android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/registerWrap" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/register" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/event_detail_register" />
+            <ProgressBar
+                android:id="@+id/registerProgress" style="?android:attr/progressBarStyleSmall"
+                android:layout_width="18dp" android:layout_height="18dp" android:layout_gravity="center"
+                android:elevation="4dp" android:indeterminateTint="?attr/colorOnPrimary" android:visibility="gone" />
+        </FrameLayout>
+        <TextView
+            android:id="@+id/blockReason" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorError"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/message" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Campus.TitleSmall" android:textColor="?attr/colorPrimary"
+            android:visibility="gone" />
+
+        <!-- Espace organisateur -->
+        <com.google.android.material.divider.MaterialDivider
+            android:id="@+id/divider2" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/organizerAreaTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/event_detail_organizer_area"
+            android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/noOrganizer" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/event_detail_no_organizer"
+            android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface"
+            android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/scan" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/event_detail_scan" app:icon="@drawable/ic_qr_code_scanner"
+            app:iconGravity="textStart" android:visibility="gone" />
+        <TextView
+            android:id="@+id/scanWindow" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Campus.LabelMedium" android:textColor="?attr/colorOnSurface"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/notOrganizer" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface"
+            android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/participants" style="@style/Widget.Campus.Button.Outlined"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
+        <Space
+            android:id="@+id/bottomSpace" android:layout_width="match_parent" android:layout_height="24dp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

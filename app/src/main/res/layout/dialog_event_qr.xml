@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AlertDialog « Mon QR code » (fenêtre sécurisée : FLAG_SECURE posé dans EventDetailFragment). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:paddingStart="24dp" android:paddingTop="24dp" android:paddingEnd="24dp" android:paddingBottom="24dp">
+    <TextView
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+        android:text="@string/event_qr_title"
+        android:textAppearance="@style/TextAppearance.Campus.HeadlineSmall" android:textColor="?attr/colorOnSurface" />
+    <LinearLayout
+        android:id="@+id/body" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:dividerPadding="0dp" android:gravity="center_horizontal" android:orientation="vertical">
+        <ProgressBar
+            android:id="@+id/loading" style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+        <FrameLayout
+            android:id="@+id/qrBox" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/bg_qr_surface" android:padding="8dp" android:visibility="gone">
+            <ImageView
+                android:id="@+id/qrImage" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:adjustViewBounds="true" android:contentDescription="@string/event_qr_content_description"
+                android:scaleType="fitCenter" />
+        </FrameLayout>
+        <TextView
+            android:id="@+id/hint" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="@string/event_qr_hint"
+            android:textAppearance="@style/TextAppearance.Campus.LabelMedium" android:textColor="?attr/colorOnSurface"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/failure" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorError"
+            android:visibility="gone" />
+    </LinearLayout>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/close" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="end"
+        android:layout_marginTop="24dp" android:text="@string/action_close" />
+</LinearLayout>

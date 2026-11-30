@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CourseDialog (ScheduleDialogs.kt) : AlertDialog Compose reproduit en XML ; erreurs = supportingText. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:paddingStart="24dp" android:paddingTop="24dp" android:paddingEnd="24dp" android:paddingBottom="24dp">
+    <TextView
+        android:id="@+id/dialogTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:textAppearance="@style/TextAppearance.Campus.HeadlineSmall" android:textColor="?attr/colorOnSurface" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/courseLayout" style="@style/Widget.Campus.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp"
+                android:hint="@string/sch_l_course">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/courseInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="text" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/teacherLayout" style="@style/Widget.Campus.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp"
+                android:hint="@string/sch_l_teacher">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/teacherInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="text" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/roomLayout" style="@style/Widget.Campus.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp"
+                android:hint="@string/sch_l_room">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/roomInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="text" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/dayLayout" style="@style/Widget.Campus.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp"
+                android:hint="@string/sch_l_day">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/dayInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="text" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp"
+                android:orientation="horizontal" android:baselineAligned="false">
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/startLayout" style="@style/Widget.Campus.TextInputLayout"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:hint="@string/sch_l_start">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/startInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="text" android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+                <Space android:layout_width="8dp" android:layout_height="wrap_content" />
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/endLayout" style="@style/Widget.Campus.TextInputLayout"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:hint="@string/sch_l_end">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/endInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:inputType="text" android:maxLines="1" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/filiereLayout" style="@style/Widget.Campus.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp"
+                android:hint="@string/sch_l_filiere">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/filiereInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="text" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/anneeLayout" style="@style/Widget.Campus.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp"
+                android:hint="@string/sch_l_annee">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/anneeInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="number" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/groupLayout" style="@style/Widget.Campus.TextInputLayout"
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="4dp"
+                android:hint="@string/sch_l_group">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/groupInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="text" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+    </ScrollView>
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp"
+        android:gravity="end|center_vertical" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/cancel" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/action_cancel" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/confirm" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp"
+            android:text="@string/sch_save" />
+    </LinearLayout>
+</LinearLayout>

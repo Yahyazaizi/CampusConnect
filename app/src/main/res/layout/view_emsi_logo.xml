@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical">
+    <FrameLayout
+        android:id="@+id/emblem" android:layout_width="48dp" android:layout_height="48dp"
+        android:background="@drawable/bg_emsi_emblem">
+        <ImageView
+            android:id="@+id/emblem_icon" android:layout_width="26.4dp" android:layout_height="26.4dp"
+            android:layout_gravity="center" android:src="@drawable/ic_school"
+            android:contentDescription="@string/emsi_emblem_description" app:tint="@android:color/white" />
+    </FrameLayout>
+    <LinearLayout
+        android:id="@+id/subtext" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginStart="10dp" android:orientation="vertical">
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="EMSI" android:textAppearance="@style/TextAppearance.Campus.EmsiWordmark"
+                android:textColor="?attr/colorOnSurface" />
+            <TextView
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text=" • CAMPUS" android:textAppearance="@style/TextAppearance.Campus.EmsiCampusTag"
+                android:textColor="@color/emsi_primary_green" />
+        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/emsi_school_name"
+            android:textAppearance="@style/TextAppearance.Campus.EmsiSchoolName"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+</LinearLayout>

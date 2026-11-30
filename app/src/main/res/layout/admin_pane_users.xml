@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AdminScreen.UsersSection -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:padding="16dp">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/space_8dp"
+        android:orientation="vertical" android:showDividers="middle">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+            android:divider="@drawable/space_h8dp" android:orientation="horizontal" android:showDividers="middle">
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/searchLayout" style="@style/Widget.Campus.TextInputLayout"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="@string/admin_users_search">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textEmailAddress" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/ok" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_ok" />
+        </LinearLayout>
+        <TextView android:id="@+id/error" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorError" android:visibility="gone" />
+        <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" android:visibility="gone"
+            android:text="@string/admin_users_none" />
+        <LinearLayout
+            android:id="@+id/list" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:divider="@drawable/space_8dp" android:orientation="vertical" android:showDividers="middle" />
+        <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/more" style="@style/Widget.Campus.Button.Outlined"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_load_more" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

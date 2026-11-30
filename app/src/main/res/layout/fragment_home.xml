@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HomeScreen.kt : accueil. Sections conditionnelles (GONE = pas d'espacement, comme les items d'un LazyColumn). -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface" android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <RelativeLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+            <include
+                android:id="@+id/logo" layout="@layout/view_emsi_logo"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_alignParentStart="true" android:layout_centerVertical="true" />
+            <LinearLayout
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true" android:layout_centerVertical="true"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/notifications" style="@style/Widget.Material3.Button.IconButton"
+                    android:layout_width="48dp" android:layout_height="48dp" android:layout_marginEnd="8dp"
+                    android:contentDescription="Notifications" app:icon="@drawable/ic_notifications"
+                    app:iconTint="?attr/colorOnSurface" />
+                <include
+                    android:id="@+id/avatar" layout="@layout/view_emsi_avatar"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
+        </RelativeLayout>
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.Material3.CardView.Elevated"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp"
+            app:cardBackgroundColor="?attr/colorPrimaryContainer" app:cardCornerRadius="22dp" app:cardElevation="2dp">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+                <include
+                    android:id="@+id/brandBadge" layout="@layout/view_emsi_brand_badge"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:text="Bienvenue sur Campus Connect"
+                    android:textAppearance="@style/TextAppearance.Campus.HeadlineMedium"
+                    android:textColor="?attr/colorOnPrimaryContainer" android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/welcomeBody" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Votre portail étudiant unifié : stages, actualités, emploi du temps et vie de campus."
+                    android:textAppearance="@style/TextAppearance.Campus.BodyMedium"
+                    android:textColor="?attr/colorOnPrimaryContainer" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <include
+            android:id="@+id/banner" layout="@layout/view_email_verification_banner"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" android:visibility="gone" />
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8dp"
+            android:text="Accès Rapide" android:textAppearance="@style/TextAppearance.Campus.TitleMedium"
+            android:textColor="?attr/colorOnSurface" android:textStyle="bold" />
+        <GridLayout
+            android:id="@+id/quickGrid" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" android:columnCount="3" />
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal" android:layout_marginBottom="16dp">
+        <TextView
+            android:id="@+id/jobsTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="💼 Opportunités à la une" android:textAppearance="@style/TextAppearance.Campus.TitleMedium"
+            android:textColor="?attr/colorOnSurface" android:textStyle="bold" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/jobsAll" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Voir tout" />
+        </LinearLayout>
+        <HorizontalScrollView
+            android:id="@+id/jobsScroll" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" android:scrollbars="none" android:visibility="gone">
+            <LinearLayout
+                android:id="@+id/featuredJobs" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:showDividers="middle"
+                android:divider="@drawable/space_h12dp" />
+        </HorizontalScrollView>
+        <TextView
+            android:id="@+id/urgentTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" android:text="🚨 Annonces urgentes"
+            android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorError"
+            android:textStyle="bold" android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/urgentList" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal" android:layout_marginBottom="16dp">
+        <TextView
+            android:id="@+id/announcementsTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="📢 Annonces du Campus" android:textAppearance="@style/TextAppearance.Campus.TitleMedium"
+            android:textColor="?attr/colorOnSurface" android:textStyle="bold" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/announcementsAll" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Voir tout" />
+        </LinearLayout>
+        <include
+            android:id="@+id/emptyAnnouncements" layout="@layout/view_empty_state"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp" android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/latestList" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <LinearLayout
+            android:id="@+id/newsErrorRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal" android:layout_marginBottom="16dp"
+            android:visibility="gone">
+            <TextView
+                android:id="@+id/newsError" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:textAppearance="@style/TextAppearance.Campus.BodySmall"
+                android:textColor="?attr/colorOnSurface" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/newsRetry" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Réessayer" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/newsTitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:layout_marginBottom="16dp" android:text="📰 Actualités EMSI"
+            android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface"
+            android:textStyle="bold" android:visibility="gone" />
+        <LinearLayout
+            android:id="@+id/newsList" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

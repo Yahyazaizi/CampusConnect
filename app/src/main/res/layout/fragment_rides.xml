@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RidesScreen.kt : Scaffold + FloatingActionButton ; LazyColumn (marge 16 dp, espacement 8 dp, 72 dp en bas). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/colorSurface">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:padding="16dp" android:showDividers="middle" android:divider="@drawable/space_8dp">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/back" style="@style/Widget.Material3.Button.IconButton"
+                    android:layout_width="48dp" android:layout_height="48dp"
+                    android:contentDescription="@string/action_back" app:icon="@drawable/ic_arrow_back" />
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/rides_title"
+                    android:textAppearance="@style/TextAppearance.Campus.HeadlineSmall" android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/message" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" />
+            <include android:id="@+id/empty" layout="@layout/view_empty_state" android:visibility="gone" />
+            <LinearLayout
+                android:id="@+id/rides" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:showDividers="middle" android:divider="@drawable/space_8dp" />
+            <Space android:layout_width="match_parent" android:layout_height="72dp" />
+        </LinearLayout>
+    </ScrollView>
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end" android:layout_margin="16dp"
+        android:contentDescription="@string/rides_fab" app:srcCompat="@drawable/ic_add" />
+</FrameLayout>

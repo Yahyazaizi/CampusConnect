@@ -1,0 +1,106 @@
+@file:Suppress("FunctionName", "unused")
+
+package com.campusconnect.app.data
+
+import com.google.firebase.Timestamp
+
+/*
+ * PONT TEMPORAIRE DE MIGRATION KOTLIN -> JAVA (Lot 1).
+ *
+ * Les classes de logique et de données du package `data` sont désormais écrites en Java. Les fichiers Kotlin qui
+ * n'ont pas encore été convertis (repositories, ViewModels, écrans Compose) utilisent encore quelques facilités
+ * propres à Kotlin (arguments nommés, valeurs par défaut, copy(), alias de type, fonctions de niveau fichier,
+ * déstructuration). Ce fichier les fournit sans modifier le comportement.
+ *
+ * À SUPPRIMER dès que plus aucun appelant Kotlin ne l'utilise (fin du Lot 4).
+ */
+
+/** Ancien `typealias` de Validation.kt. */
+typealias FieldErrors = Map<String, String>
+
+/** Ancienne fonction de niveau fichier de EventLogic.kt (désormais EventMessages.eventActionMessage). */
+fun eventActionMessage(code: String?, serverMessage: String?): String =
+    EventMessages.eventActionMessage(code, serverMessage)
+
+/** Déstructuration `val (a, b) = ...` des paires renvoyées par la logique Java. */
+operator fun <A, B> Tuple2<A, B>.component1(): A = first
+operator fun <A, B> Tuple2<A, B>.component2(): B = second
+
+// --- copy() des anciennes data classes immuables ---
+
+fun CourseForm.copy(
+    id: String = this.id, course: String = this.course, teacher: String = this.teacher, room: String = this.room,
+    day: String = this.day, start: String = this.start, end: String = this.end, group: String = this.group,
+    filiere: String = this.filiere, annee: String = this.annee, demo: Boolean = this.demo
+): CourseForm = CourseForm(id, course, teacher, room, day, start, end, group, filiere, annee, demo)
+
+fun ExamForm.copy(
+    id: String = this.id, title: String = this.title, type: String = this.type, date: String = this.date,
+    start: String = this.start, end: String = this.end, room: String = this.room, filiere: String = this.filiere,
+    annee: String = this.annee, group: String = this.group, description: String = this.description, demo: Boolean = this.demo
+): ExamForm = ExamForm(id, title, type, date, start, end, room, filiere, annee, group, description, demo)
+
+fun AnnouncementQuery.copy(
+    text: String = this.text, category: AnnouncementCategory? = this.category, mode: AnnouncementMode = this.mode
+): AnnouncementQuery = AnnouncementQuery(text, category, mode)
+
+fun AnnouncementForm.copy(
+    id: String = this.id, title: String = this.title, body: String = this.body, category: String = this.category,
+    priority: String = this.priority, expires: String = this.expires
+): AnnouncementForm = AnnouncementForm(id, title, body, category, priority, expires)
+
+fun ScheduleFilter.copy(
+    filiere: String = this.filiere, annee: Int = this.annee, groupe: String = this.groupe
+): ScheduleFilter = ScheduleFilter(filiere, annee, groupe)
+
+fun CampusNotification.copy(
+    id: String = this.id, title: String = this.title, body: String = this.body, type: NotificationType = this.type,
+    targetId: String = this.targetId, timestamp: Timestamp = this.timestamp, isRead: Boolean = this.isRead
+): CampusNotification = CampusNotification(id, title, body, type, targetId, timestamp, isRead)
+
+// --- construction avec arguments nommés / valeurs par défaut (anciens constructeurs Kotlin) ---
+
+fun campusNotification(
+    id: String = "", title: String = "", body: String = "", type: NotificationType = NotificationType.ANNOUNCEMENT,
+    targetId: String = "", timestamp: Timestamp = Timestamp.now(), isRead: Boolean = false
+): CampusNotification = CampusNotification(id, title, body, type, targetId, timestamp, isRead)
+
+fun userProfile(
+    uid: String = "", name: String = "", nom: String = "", prenom: String = "", email: String = "", filiere: String = "",
+    anneeEtude: Int = 0, groupe: String = "", photoUrl: String = "", role: String = Role.ETUDIANT.name,
+    createdAt: Timestamp? = null, fcmToken: String = ""
+): UserProfile = UserProfile().also {
+    it.uid = uid; it.name = name; it.nom = nom; it.prenom = prenom; it.email = email; it.filiere = filiere
+    it.anneeEtude = anneeEtude; it.groupe = groupe; it.photoUrl = photoUrl; it.role = role
+    it.createdAt = createdAt; it.fcmToken = fcmToken
+}
+
+fun chatMessage(
+    id: String = "", senderId: String = "", senderName: String = "", text: String = "", createdAt: Timestamp = Timestamp.now()
+): ChatMessage = ChatMessage().also {
+    it.id = id; it.senderId = senderId; it.senderName = senderName; it.text = text; it.createdAt = createdAt
+}
+
+fun jobOpportunity(
+    id: String = "", title: String = "", company: String = "", companyLogoUrl: String = "", location: String = "",
+    contractType: String = ContractType.STAGE_PFE.label, category: String = JobCategory.INFORMATIQUE.label,
+    postedAt: Timestamp = Timestamp.now(), description: String = "", requirements: List<String> = emptyList(),
+    skills: List<String> = emptyList(), salary: String = "", isFeatured: Boolean = false,
+    isBookmarked: Boolean = false, isApplied: Boolean = false
+): JobOpportunity = JobOpportunity().also {
+    it.id = id; it.title = title; it.company = company; it.companyLogoUrl = companyLogoUrl; it.location = location
+    it.contractType = contractType; it.category = category; it.postedAt = postedAt; it.description = description
+    it.requirements = requirements; it.skills = skills; it.salary = salary; it.isFeatured = isFeatured
+    it.isBookmarked = isBookmarked; it.isApplied = isApplied
+}
+
+/** Ancien `jobOpportunity.copy(...)` : copie complète (les offres sont désormais des POJO Firestore mutables). */
+fun JobOpportunity.copy(
+    id: String = this.id, isBookmarked: Boolean = this.isBookmarked, isApplied: Boolean = this.isApplied
+): JobOpportunity = jobOpportunity(
+    id, title, company, companyLogoUrl, location, contractType, category, postedAt, description,
+    requirements, skills, salary, isFeatured, isBookmarked, isApplied
+)
+
+/** Ancienne extension de AuthErrorsFirebase.kt (désormais FirebaseErrors.toFrenchMessage, en Java). */
+fun Throwable.toFrenchMessage(): String = FirebaseErrors.toFrenchMessage(this)

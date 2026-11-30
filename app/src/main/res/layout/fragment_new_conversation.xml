@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NewConversationScreen (ConversationsScreen.kt) : recherche d'un étudiant dans l'annuaire. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface" android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center_vertical" android:orientation="horizontal" android:padding="4dp">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/back" style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:contentDescription="@string/action_back" app:icon="@drawable/ic_arrow_back" />
+        <TextView
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/conversations_new"
+            android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface" />
+    </LinearLayout>
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Campus.TextInputLayout"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+        android:hint="@string/new_conversation_search_label">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/query" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:imeOptions="actionSearch" android:inputType="text" android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp">
+        <TextView
+            android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="?attr/colorOnSurface" android:visibility="gone" />
+        <ProgressBar
+            android:id="@+id/searching" style="?android:attr/progressBarStyle"
+            android:layout_width="24dp" android:layout_height="24dp" android:visibility="gone" />
+    </FrameLayout>
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/results" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" />
+</LinearLayout>

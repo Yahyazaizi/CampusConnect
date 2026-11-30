@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ligne de texte de ScheduleScreen (titres de section, « — », « 📌 … ») : style posé par le Fragment. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/text" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" />

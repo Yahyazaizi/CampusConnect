@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte « 📌 Ce jour-là » : les lignes « • titre · heures » sont ajoutées dans @id/lines. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Campus.Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+    app:cardCornerRadius="12dp">
+    <LinearLayout
+        android:id="@+id/lines" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="12dp">
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/sch_that_day"
+            android:textAppearance="@style/TextAppearance.Campus.TitleSmall" android:textColor="?attr/colorOnSurface" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

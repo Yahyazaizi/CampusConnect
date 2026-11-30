@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte des entrées ignorées (errorContainer). Lignes « Corriger / Suppr. » ajoutées dans @id/rows (administrateur). -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Campus.Card" android:layout_width="match_parent" android:layout_height="wrap_content"
+    app:cardBackgroundColor="?attr/colorErrorContainer" app:cardCornerRadius="12dp">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:padding="12dp" android:showDividers="middle" android:divider="@drawable/space_4dp">
+        <TextView
+            android:id="@+id/summary" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Campus.TitleSmall" android:textColor="?attr/colorOnErrorContainer" />
+        <TextView
+            android:id="@+id/fixHint" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/sch_invalid_fix" android:visibility="gone"
+            android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnErrorContainer" />
+        <LinearLayout
+            android:id="@+id/rows" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:showDividers="middle" android:divider="@drawable/space_4dp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- API 28+ : « Black » (900) pour le mot-symbole EMSI, comme FontWeight.Black. -->
+    <style name="TextAppearance.Campus.EmsiWordmark" parent="TextAppearance.Campus.TitleLarge">
+        <item name="android:textFontWeight">900</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+    <style name="TextAppearance.Campus.EmsiCampusTag" parent="TextAppearance.Campus.LabelSmall">
+        <item name="android:textFontWeight">700</item>
+        <item name="android:letterSpacing">0.109091</item>
+    </style>
+    <style name="TextAppearance.Campus.EmsiSchoolName" parent="TextAppearance.Campus.LabelSmall">
+        <item name="android:textSize">9sp</item>
+        <item name="android:letterSpacing">0.055556</item>
+    </style>
+    <style name="TextAppearance.Campus.EmsiBrandBadge" parent="TextAppearance.Campus.LabelSmall">
+        <item name="android:textFontWeight">700</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:paddingTop="3dp" android:paddingBottom="3dp">
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/bubble" style="@style/Widget.Campus.Card"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        app:cardCornerRadius="12dp" app:cardElevation="0dp"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+        <LinearLayout
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="10dp">
+            <TextView
+                android:id="@+id/sender" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Campus.LabelSmall" android:textColor="?attr/colorOnSurface" />
+            <TextView
+                android:id="@+id/text" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

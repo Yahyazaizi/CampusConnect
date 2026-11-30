@@ -1,0 +1,17 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Photos de profil : lisibles par les connectés. Création/remplacement par leur propriétaire UNIQUEMENT :
+    // fichier « avatar.jpg », JPEG/PNG/WebP (SVG et HTML refusés : script possible), moins de 2 Mo.
+    // Tout le reste du bucket est refusé (aucune autre règle). La suppression reste permise au propriétaire (anciens fichiers inclus).
+    match /profile_photos/{uid}/{file} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && file == 'avatar.jpg'
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp'];
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

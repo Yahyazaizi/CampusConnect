@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 5 onglets principaux (MainScaffold.kt : tabs). Chaque identifiant = celui de la destination de nav_graph.xml
+     (« chat » = conversationsFragment), ce qui permet de naviguer directement par identifiant. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/homeFragment" android:icon="@drawable/ic_home" android:title="@string/nav_home" />
+    <item android:id="@+id/conversationsFragment" android:icon="@drawable/ic_chat" android:title="@string/nav_chat" />
+    <item android:id="@+id/jobsFragment" android:icon="@drawable/ic_work" android:title="@string/nav_jobs" />
+    <item android:id="@+id/notificationsFragment" android:icon="@drawable/ic_notifications" android:title="@string/nav_notifications" />
+    <item android:id="@+id/profileFragment" android:icon="@drawable/ic_person" android:title="@string/nav_profile" />
+</menu>

@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Toque universitaire -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,32 L88,50 L54,68 L20,50 Z" />
+    <path
+        android:fillColor="#E0E7FF"
+        android:pathData="M36,60 L36,72 Q54,82 72,72 L72,60 L54,69 Z" />
+</vector>

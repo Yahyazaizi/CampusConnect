@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AnnouncementsScreen.AnnouncementCard : Card(onClick) ; fond errorContainer en style « urgent » (posé dans le Fragment). -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card" style="@style/Widget.Campus.Card"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:clickable="true" android:focusable="true" app:cardCornerRadius="16dp">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="12dp">
+        <LinearLayout
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:divider="@drawable/space_2dp" android:orientation="vertical" android:showDividers="middle">
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+                android:divider="@drawable/space_h8dp" android:orientation="horizontal" android:showDividers="middle">
+                <TextView android:id="@+id/unreadDot" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="●"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelSmall" android:textColor="?attr/colorPrimary" />
+                <TextView android:id="@+id/category" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelMedium" android:textColor="?attr/colorPrimary" />
+                <TextView android:id="@+id/priority" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelSmall" android:textColor="?attr/colorError" android:textStyle="bold" />
+                <TextView android:id="@+id/expired" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ann_expired"
+                    android:textAppearance="@style/TextAppearance.Campus.LabelSmall" android:textColor="?attr/colorOnSurface" />
+            </LinearLayout>
+            <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.TitleMedium" android:textColor="?attr/colorOnSurface" />
+            <TextView android:id="@+id/snippet" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodyMedium" android:textColor="?attr/colorOnSurface" android:ellipsize="end" android:maxLines="3" />
+            <TextView android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" />
+        </LinearLayout>
+        <ImageButton
+            android:id="@+id/favorite" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" app:tint="?attr/colorOnSurface" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

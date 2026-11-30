@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carte générique de l'espace admin (Card + Column(padding 12 dp, espacement 2 dp)) ; le contenu est ajouté dans AdminFragment. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card" style="@style/Widget.Campus.Card"
+    android:layout_width="match_parent" android:layout_height="wrap_content" app:cardCornerRadius="16dp">
+    <LinearLayout
+        android:id="@+id/body" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:divider="@drawable/space_2dp" android:orientation="vertical" android:padding="12dp" android:showDividers="middle" />
+</com.google.android.material.card.MaterialCardView>

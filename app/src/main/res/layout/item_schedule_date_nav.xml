@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DateNavigator : précédent, libellé, suivant, « Aujourd'hui ». -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_vertical" android:orientation="horizontal">
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/prev" style="@style/Widget.Material3.Button.IconButton"
+        android:layout_width="48dp" android:layout_height="48dp"
+        android:contentDescription="@string/sch_prev" app:icon="@drawable/ic_chevron_left" />
+    <TextView
+        android:id="@+id/label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.Campus.TitleSmall" android:textColor="?attr/colorOnSurface" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/next" style="@style/Widget.Material3.Button.IconButton"
+        android:layout_width="48dp" android:layout_height="48dp"
+        android:contentDescription="@string/sch_next" app:icon="@drawable/ic_chevron_right" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/today" style="@style/Widget.Material3.Button.TextButton"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sch_today_btn" />
+</LinearLayout>

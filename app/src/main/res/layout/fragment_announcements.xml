@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AnnouncementsScreen.kt : une colonne défilante (LazyColumn) : en-tête, message admin, actions admin, recherche, filtres, contenu. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="?attr/colorSurface" android:clipToPadding="false" android:padding="16dp">
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/space_8dp"
+        android:orientation="vertical" android:showDividers="middle">
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/back" style="@style/Widget.Material3.Button.IconButton"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:contentDescription="@string/action_back" app:icon="@drawable/ic_arrow_back" />
+            <TextView
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/ann_title"
+                android:textAppearance="@style/TextAppearance.Campus.HeadlineSmall" android:textColor="?attr/colorOnSurface" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/refresh" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ann_refresh" />
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/adminMessageCard" style="@style/Widget.Campus.Card"
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" app:cardCornerRadius="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal" android:padding="12dp">
+                <TextView android:id="@+id/adminMessage" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.Campus.BodyLarge" android:textColor="?attr/colorOnSurface" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/adminMessageOk" style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/admin_ok" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout
+            android:id="@+id/adminRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:divider="@drawable/space_h8dp" android:orientation="horizontal"
+            android:showDividers="middle" android:visibility="gone">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/newAnnouncement" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ann_new" />
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="@string/ann_show_expired" android:textAppearance="@style/TextAppearance.Campus.BodySmall" android:textColor="?attr/colorOnSurface" />
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/showExpired" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/searchLayout" style="@style/Widget.Campus.TextInputLayout"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:hint="@string/ann_search">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/search" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="text" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/clearSearch" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ann_clear" android:visibility="gone" />
+        </LinearLayout>
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/categories" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="8dp" app:singleLine="true" />
+        </HorizontalScrollView>
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/modes" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:chipSpacingHorizontal="8dp" app:singleLine="true" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/markAllRead" style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/ann_mark_all_read" android:visibility="gone" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:divider="@drawable/space_8dp" android:orientation="vertical" android:showDividers="middle" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,345 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Le rôle ADMIN vient d'un Custom Claim posé côté serveur (Admin SDK / Cloud Function setUserRole).
+    // Le champ « role » d'un document Firestore n'est JAMAIS utilisé pour autoriser quoi que ce soit.
+    function isAdmin() { return signedIn() && request.auth.token.get('role', 'ETUDIANT') == 'ADMIN'; }
+
+    // --- Profils : users/{uid} ---
+    function oldVal(f) { return resource.data.get(f, null); }
+    function newVal(f) { return request.resource.data.get(f, null); }
+    // Champ fixé une fois pour toutes (ou absent d'un ancien profil, que la migration peut alors compléter)
+    function immutableField(f) { return oldVal(f) == null || newVal(f) == oldVal(f); }
+    // Un étudiant ne peut pas changer son rôle (l'absence de champ vaut ETUDIANT : migration autorisée)
+    function roleUnchanged() {
+      return request.resource.data.get('role', 'ETUDIANT') == resource.data.get('role', 'ETUDIANT');
+    }
+    function validProfile() {
+      let d = request.resource.data;
+      return (d.get('nom', '') is string) && d.get('nom', '').size() <= 60
+        && (d.get('prenom', '') is string) && d.get('prenom', '').size() <= 60
+        && (d.get('name', '') is string) && d.get('name', '').size() <= 130
+        && (d.get('filiere', '') is string) && d.get('filiere', '').size() <= 40
+        && (d.get('groupe', '') is string) && d.get('groupe', '').size() <= 20
+        && (d.get('photoUrl', '') is string) && d.get('photoUrl', '').size() <= 1000
+        && (d.get('anneeEtude', 0) is int) && d.get('anneeEtude', 0) >= 0 && d.get('anneeEtude', 0) <= 7
+        // SÉCURITÉ : liste blanche des champs réellement écrits par l'application (aucun champ arbitraire, taille bornée)
+        && d.keys().hasOnly(['uid', 'name', 'nom', 'prenom', 'email', 'filiere', 'anneeEtude', 'groupe', 'photoUrl', 'role', 'createdAt', 'fcmToken'])
+        && (d.get('fcmToken', '') is string) && d.get('fcmToken', '').size() <= 512
+        && (d.get('createdAt', null) == null || d.createdAt is timestamp);
+    }
+
+    // SÉCURITÉ : la photo est publiée dans l'annuaire visible de tous les connectés. Seule l'URL de TON avatar Firebase Storage
+    // est acceptée (pas d'URL externe : suivi par pixel, contenu injecté) ; une valeur ancienne inchangée reste tolérée.
+    function photoOk(uid, old) {
+      let p = request.resource.data.get('photoUrl', '');
+      return p == '' || p == old
+        || p.matches('^https://firebasestorage[.]googleapis[.]com/v0/b/[A-Za-z0-9._-]+/o/profile_photos%2F' + uid + '%2Favatar[.]jpg([?][A-Za-z0-9=&._%-]*)?$');
+    }
+    // SÉCURITÉ : l'e-mail du profil est celui du compte d'authentification (sinon usurpation dans l'espace admin).
+    function emailOk(old) {
+      let e = request.resource.data.get('email', '');
+      return e is string && e.size() <= 254
+        && (e == '' || e == old || (request.auth.token.get('email', '') != '' && e.lower() == request.auth.token.email.lower()));
+    }
+
+    match /users/{uid} {
+      // Profil visible par son propriétaire et par les admins (contient l'email et le token FCM)
+      allow read: if isOwner(uid) || isAdmin();
+      // Création : uniquement son propre profil, et uniquement avec le rôle ETUDIANT
+      allow create: if isOwner(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.get('role', 'ETUDIANT') == 'ETUDIANT'
+        && photoOk(uid, '') && emailOk('')
+        && validProfile();
+      // Modification : le propriétaire ne peut pas toucher au rôle, à uid, email ni createdAt
+      allow update: if (isOwner(uid)
+          && roleUnchanged()
+          && immutableField('uid')
+          && immutableField('email')
+          && immutableField('createdAt')
+          && photoOk(uid, resource.data.get('photoUrl', ''))
+          && emailOk(resource.data.get('email', ''))
+          && validProfile());
+      // SÉCURITÉ : aucune modification de profil par un admin depuis un client (aucune trace, contournement du contrôle du rôle).
+      // Les rôles passent par la Cloud Function setUserRole (journalisée).
+      allow delete: if false;
+
+      // Historique de l'assistant IA : le propriétaire peut lire, écrire et supprimer ses conversations.
+      match /assistantChats/{chatId} {
+        allow read, write, delete: if isOwner(uid);
+      }
+
+      // Annonces lues / favorites : strictement personnelles
+      match /announcementStates/{announcementId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['read', 'favorite', 'readAt'])
+          && request.resource.data.get('read', false) is bool
+          && request.resource.data.get('favorite', false) is bool;
+      }
+
+      // Historique des inscriptions et présences : lecture par son propriétaire, écriture serveur uniquement
+      match /eventRegistrations/{eventId} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+
+      // Mes réservations de covoiturage (passager) et demandes reçues (conducteur) : lecture par le propriétaire,
+      // écriture serveur uniquement (un passager ne peut donc pas se déclarer « accepté »)
+      match /rideBookings/{rideId} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+      match /rideInbox/{requestId} {
+        allow read: if isOwner(uid);
+        allow write: if false;
+      }
+    }
+
+    // --- Contenu administré : lecture pour tous les connectés, écriture réservée aux admins ---
+    // --- Annonces ---
+    // Lecture : tout connecté. Écriture : admins (claim) uniquement, avec champs valides et auteur = soi-même.
+    // L'expiration (expiresAt) masque l'annonce dans l'app mais n'est PAS un contrôle d'accès.
+    function validAnnouncement() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['title', 'body', 'category', 'priority', 'createdAt', 'updatedAt', 'expiresAt', 'authorId', 'authorName'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+        && d.body is string && d.body.size() > 0 && d.body.size() <= 5000
+        && d.get('category', 'GENERAL') in ['GENERAL', 'SCOLARITE', 'EXAMENS', 'EVENEMENTS', 'VIE_CAMPUS', 'STAGES']
+        && d.get('priority', 'NORMALE') in ['NORMALE', 'IMPORTANTE', 'URGENTE']
+        && d.get('authorName', '') is string && d.get('authorName', '').size() <= 80
+        && (d.get('expiresAt', null) == null || d.expiresAt is timestamp);
+    }
+
+    match /announcements/{id} {
+      allow read: if signedIn();
+
+      // Publication : date posée par le serveur, auteur = l'admin connecté, expiration dans le futur
+      allow create: if isAdmin() && validAnnouncement()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && (request.resource.data.get('expiresAt', null) == null || request.resource.data.expiresAt > request.time);
+
+      // Modification : date de publication et auteur immuables (une ancienne annonce sans auteur est signée par l'admin qui la modifie)
+      allow update: if isAdmin() && validAnnouncement()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && (resource.data.get('authorId', null) == null
+            ? request.resource.data.authorId == request.auth.uid
+            : request.resource.data.authorId == resource.data.authorId)
+        && (request.resource.data.get('expiresAt', null) == null
+            || request.resource.data.expiresAt > request.time
+            || request.resource.data.expiresAt == resource.data.get('expiresAt', null));
+
+      allow delete: if false;   // suppression via la Cloud Function adminDeleteContent (journalisée, garde-fous serveur)
+    }
+    // Contenus administratifs : écriture UNIQUEMENT par les Cloud Functions admin (adminSaveContent / adminDeleteContent :
+    // rôle vérifié sur le jeton, validation des champs, entrée de journal dans la même transaction). Aucune écriture client,
+    // même admin : une suppression ou modification faite depuis un client ne laisserait aucune trace.
+    match /faq/{id}           { allow read: if signedIn(); allow write: if false; }
+    match /faqCategories/{id} { allow read: if signedIn(); allow write: if false; }
+    // Services administratifs vers lesquels l'assistant oriente l'étudiant (contacts renseignés par les admins)
+    match /adminServices/{id} { allow read: if signedIn(); allow write: if false; }
+
+    // Journal des actions administratives : lisible par les admins, écrit par le serveur seulement, jamais modifiable.
+    match /adminAuditLogs/{id} { allow read: if isAdmin(); allow write: if false; }
+    // aiUsage/{uid} (quota de l'assistant) : aucune règle = accès refusé aux clients ; seule la Cloud Function y écrit.
+
+    // --- Emploi du temps ---
+    // Lecture : tout connecté. Écriture : admins (claim) avec données valides (la console Firebase contourne ces règles).
+    function validTime(v) { return v is string && v.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$'); }
+    function optionalString(d, f, max) { return d.get(f, '') is string && d.get(f, '').size() <= max; }
+    function optionalYear(d) { return d.get('anneeEtude', 0) is int && d.get('anneeEtude', 0) >= 0 && d.get('anneeEtude', 0) <= 7; }
+
+    function validCourse() {
+      let d = request.resource.data;
+      return d.course is string && d.course.size() > 0 && d.course.size() <= 80
+        && d.day in ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
+        && validTime(d.start) && validTime(d.end) && d.start < d.end
+        && optionalString(d, 'teacher', 80) && optionalString(d, 'room', 30)
+        && optionalString(d, 'group', 20) && optionalString(d, 'filiere', 40)
+        && optionalYear(d)
+        && d.get('demo', false) is bool;
+    }
+
+    function validExam() {
+      let d = request.resource.data;
+      let s = d.get('start', '');
+      let e = d.get('end', '');
+      return d.title is string && d.title.size() > 0 && d.title.size() <= 100
+        && d.type in ['EXAMEN', 'EVENEMENT']
+        && d.date is string && d.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && ((s == '' && e == '') || (validTime(s) && validTime(e) && s < e))
+        && optionalString(d, 'room', 30) && optionalString(d, 'group', 20)
+        && optionalString(d, 'filiere', 40) && optionalString(d, 'description', 300)
+        && optionalYear(d)
+        && d.get('demo', false) is bool;
+    }
+
+    match /schedule/{id} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && validCourse();
+      allow delete: if false;   // suppression via la Cloud Function adminDeleteContent (journalisée, garde-fous serveur)
+    }
+
+    match /exams/{id} {
+      allow read: if signedIn();
+      allow create, update: if isAdmin() && validExam();
+      allow delete: if false;   // suppression via la Cloud Function adminDeleteContent (journalisée, garde-fous serveur)
+    }
+
+    // --- Événements, inscriptions et présences ---
+    // Les inscriptions, annulations, QR codes et pointages passent EXCLUSIVEMENT par des Cloud Functions
+    // transactionnelles (functions/events.js, Admin SDK : elles contournent ces règles). Le client ne peut
+    // donc ni s'inscrire lui-même (capacité, doublons), ni se pointer, ni lire/écrire un jeton.
+    // Le document « events » ne contient que les infos publiques ; registeredCount n'est écrit que par le serveur.
+    function validEventFields() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['title', 'description', 'location', 'date', 'endsAt', 'capacity',
+                               'organizerId', 'organizerName', 'createdAt', 'updatedAt', 'registeredCount', 'attendees'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+        && d.get('description', '') is string && d.get('description', '').size() <= 2000
+        && d.get('location', '') is string && d.get('location', '').size() <= 120
+        && d.get('organizerId', '') is string
+        && d.get('organizerName', '') is string && d.get('organizerName', '').size() <= 80
+        && d.date is timestamp
+        && (d.get('endsAt', null) == null || (d.endsAt is timestamp && d.endsAt > d.date))
+        && (d.get('capacity', null) == null || (d.capacity is int && d.capacity >= 1 && d.capacity <= 10000))
+        && d.get('registeredCount', 0) is int
+        && d.get('attendees', []) is list;
+    }
+
+    match /events/{eventId} {
+      allow read: if signedIn();
+
+      // Création : admin seulement, organisateur = soi-même, compteur à 0, capacité et fin obligatoires, date future
+      allow create: if isAdmin() && validEventFields()
+        && request.resource.data.capacity is int
+        && request.resource.data.endsAt is timestamp
+        && request.resource.data.organizerId == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.registeredCount == 0
+        && !('attendees' in request.resource.data)
+        && request.resource.data.date > request.time;
+
+      // Modification : admin seulement. Organisateur, date de création, compteur et ancienne liste « attendees »
+      // sont intouchables. Un ancien événement sans organisateur est « adopté » par l'admin qui le modifie.
+      // La capacité ne peut pas descendre sous le nombre d'inscrits.
+      allow update: if isAdmin() && validEventFields()
+        && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null)
+        && request.resource.data.get('registeredCount', 0) == resource.data.get('registeredCount', 0)
+        && request.resource.data.get('attendees', []) == resource.data.get('attendees', [])
+        && (resource.data.get('organizerId', null) == null
+            ? request.resource.data.get('organizerId', '') == request.auth.uid
+            : request.resource.data.get('organizerId', '') == resource.data.organizerId)
+        && request.resource.data.get('capacity', 100000) >= resource.data.get('registeredCount', 0)
+        && request.resource.data.updatedAt == request.time;
+
+      // Suppression : seulement un événement sans inscrit
+      allow delete: if false;   // suppression via la Cloud Function adminDeleteContent (journalisée, garde-fous serveur)
+
+      // Liste des participants et journal de pointage : lecture admin, écriture serveur uniquement
+      match /registrations/{attendeeUid} {
+        allow read: if isAdmin();
+        allow write: if false;
+      }
+      match /checkins/{attendeeUid} {
+        allow read: if isAdmin();
+        allow write: if false;
+      }
+    }
+
+    // Jetons de QR code (seul le hash SHA-256 est stocké) : aucun accès client, jamais.
+    match /qrTokens/{hash} {
+      allow read, write: if false;
+    }
+
+    // --- Covoiturage ---
+    // AUCUNE écriture client : publication, demandes, acceptation / refus, annulations, clôture et places restantes passent
+    // par des Cloud Functions transactionnelles (functions/rides.js, Admin SDK : elles contournent ces règles). Un client
+    // modifié ne peut donc ni s'ajouter comme passager, ni dépasser la capacité, ni changer l'état d'un trajet.
+    // Le document public ne contient que villes, date, places, contribution, description et « Prénom I. » du conducteur.
+    match /rides/{rideId} {
+      allow read: if signedIn();
+      allow write: if false;
+
+      // Rendez-vous précis et contact du conducteur : lisibles par le conducteur et par les passagers ACCEPTÉS seulement
+      // (le miroir users/{uid}/rideBookings est écrit par le serveur : il fait foi). Jamais par un autre étudiant ni un admin.
+      match /private/{doc} {
+        allow read: if signedIn() && (
+          get(/databases/$(database)/documents/rides/$(rideId)).data.driverId == request.auth.uid
+          || (exists(/databases/$(database)/documents/users/$(request.auth.uid)/rideBookings/$(rideId))
+              && get(/databases/$(database)/documents/users/$(request.auth.uid)/rideBookings/$(rideId)).data.status == 'ACCEPTED'
+              && get(/databases/$(database)/documents/users/$(request.auth.uid)/rideBookings/$(rideId)).data.rideStatus in ['OPEN', 'FULL', 'COMPLETED']));
+        allow write: if false;
+      }
+
+      // Demandes canoniques : serveur uniquement (les conducteurs et passagers lisent leurs miroirs personnels)
+      match /requests/{passengerId} {
+        allow read, write: if false;
+      }
+    }
+
+    // ── Salon général (historique conservé) ───────────────────────────────────
+    // Seul le salon « general » existe : aucune autre « room » publique ne peut être créée ni lue,
+    // pour que les messages privés ne puissent jamais atterrir dans une collection ouverte à tous.
+    match /rooms/{room}/messages/{messageId} {
+      allow read: if signedIn() && room == 'general';
+      allow create: if signedIn() && room == 'general'
+        && request.resource.data.keys().hasOnly(['senderId', 'senderName', 'text', 'createdAt'])
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.senderName is string && request.resource.data.senderName.size() <= 80
+        // SÉCURITÉ : date proche de l'heure serveur (±1 h, tolérance d'horloge) : plus d'antidatage ni de message « épinglé » en 3000
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdAt > request.time - duration.value(1, 'h')
+        && request.resource.data.createdAt < request.time + duration.value(1, 'h')
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1000;
+      // Pas de modification ; seuls les admins peuvent supprimer (modération)
+      allow delete: if isAdmin();
+    }
+
+    // ── Conversations privées ─────────────────────────────────────────────────
+    // Annuaire minimal pour trouver un étudiant (nom, filière, année, photo ; ni e-mail ni token). Écrit par le serveur.
+    match /directory/{uid} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    function isParticipant(convId) {
+      return signedIn()
+        && request.auth.uid in get(/databases/$(database)/documents/conversations/$(convId)).data.participants;
+    }
+
+    // La conversation (participants, noms, résumé) est créée par la Cloud Function openConversation :
+    // personne ne peut créer, supprimer ni se faire ajouter à une conversation depuis le client.
+    match /conversations/{convId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.participants;
+      allow create, delete: if false;
+      // Seule modification cliente : remettre À ZÉRO son propre compteur de non-lus.
+      allow update: if signedIn() && request.auth.uid in resource.data.participants
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unread'])
+        && request.resource.data.unread.diff(resource.data.unread).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.unread[request.auth.uid] == 0;
+
+      match /messages/{messageId} {
+        allow read: if isParticipant(convId);
+        // L'expéditeur est celui du jeton d'authentification ; horodatage posé par le serveur ; pas de modification.
+        allow create: if isParticipant(convId)
+          && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt'])
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 2000
+          && request.resource.data.createdAt == request.time;
+        allow update, delete: if false;
+      }
+    }
+  }
+}
