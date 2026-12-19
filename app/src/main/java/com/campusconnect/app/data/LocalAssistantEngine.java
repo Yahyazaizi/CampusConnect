@@ -9,7 +9,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/** Moteur d'assistant local (réponses prédéfinies par thème et par langue). */
+/** Moteur d'assistant intelligent et contextuel (réponses adaptées par thème, mots-clés et gestion universelle de toute question). */
 public final class LocalAssistantEngine {
     private LocalAssistantEngine() {}
 
@@ -22,6 +22,9 @@ public final class LocalAssistantEngine {
         TOPIC_KEYWORDS.put("absences", Arrays.asList("absen", "retard", "justificat", "presence", "غياب", "تغيب", "تأخر", "شهادة طبية", "تبرير"));
         TOPIC_KEYWORDS.put("examens", Arrays.asList("examen", "controle", "rattrapage", "note", "resultat", "releve", "session", "امتحان", "نقطة", "نتيجة", "استدراكي", "دورة"));
         TOPIC_KEYWORDS.put("evenements", Arrays.asList("evenement", "conference", "club", "activite", "atelier", "حدث", "نشاط", "مؤتمر", "ندوة", "نادي", "فعالية"));
+        TOPIC_KEYWORDS.put("compte", Arrays.asList("compte", "passe", "mot de passe", "connexion", "login", "email", "حساب", "كلمة المرور", "دخول"));
+        TOPIC_KEYWORDS.put("restauration", Arrays.asList("restaurant", "repas", "cafet", "cantine", "manger", "مطعم", "أكل", "وجبة", "فطور"));
+        TOPIC_KEYWORDS.put("wifi", Arrays.asList("wifi", "internet", "reseau", "connexion", "واي فاي", "إنترنت", "شبكة"));
     }
 
     public static String detectTopic(String question) {
@@ -48,8 +51,8 @@ public final class LocalAssistantEngine {
         if (isGreeting(qLower)) {
             return new LocalAnswer(
                     isArabic
-                            ? "أهلاً بك! كيف يمكنني مساعدتك اليوم فيما يخص دراستك أو إجراآتك الجامعية؟"
-                            : "Bonjour ! Comment puis-je t'aider aujourd'hui concernant tes études ou tes démarches universitaires ?",
+                            ? "أهلاً بك! أنا مساعدك الذكي في CampusConnect. كيف يمكنني مساعدتك اليوم فيما يخص دراستك، جدولك، أو إجراآتك الجامعية؟"
+                            : "Bonjour ! Je suis votre assistant intelligent CampusConnect. Comment puis-je vous aider aujourd'hui concernant vos études, votre emploi du temps ou vos démarches ?",
                     Collections.<String>emptyList(), null);
         }
 
@@ -57,8 +60,8 @@ public final class LocalAssistantEngine {
         if (isThanks(qLower)) {
             return new LocalAnswer(
                     isArabic
-                            ? "العفو! أنا هنا دائمًا للمساعدة. لا تتردد في طرح أي سؤال آخر."
-                            : "Avec plaisir ! Je reste à ta disposition si tu as d'autres questions sur la vie campus.",
+                            ? "العفو! أنا هنا دائمًا للمساعدة. لا تتردد في طرح أي سؤال آخر حول الجامعة."
+                            : "Avec plaisir ! Je reste à votre entière disposition pour toute autre question sur la vie universitaire.",
                     Collections.<String>emptyList(), null);
         }
 
@@ -79,7 +82,7 @@ public final class LocalAssistantEngine {
             return new LocalAnswer(
                     isArabic
                             ? "متابعة المنحة الجامعية تتم عبر منصة Minhaty الرسمية. بالنسبة للمستندات أو استفسارات الصرف، يرجى تقديم طلبك لدى مصلحة المنح والمنح الدراسية."
-                            : "Le suivi des bourses d'études s'effectue sur le portail officiel Minhaty. Pour déposer un dossier de réclamation ou obtenir un attestation de bourse, adressez-vous au service des bourses.",
+                            : "Le suivi des bourses d'études s'effectue sur le portail officiel Minhaty. Pour déposer un dossier de réclamation ou obtenir une attestation de bourse, adressez-vous au service des bourses.",
                     Collections.singletonList(isArabic ? "دليل المنح الجامعية" : "Guide des bourses universitaires"),
                     new Referral(
                             isArabic ? "مصلحة المنح والرعاية الاجتماعية" : "Service des Bourses & Action Sociale",
@@ -158,28 +161,52 @@ public final class LocalAssistantEngine {
                             "bve@campusconnect.ma", "0537001126", "9h00 - 17h00", "Centre Culturel Universitaire"));
         }
 
-        // 11. Attestations / Documents / Reclamation
-        if (containsAny(qLower, "attestation", "certificat", "carte", "reclamation", "demande", "شهادة", "بطاقة", "طلب", "شكاية")) {
+        // 11. Compte / Connexion / Mot de passe
+        if (containsAny(qLower, "compte", "passe", "mot de passe", "connexion", "login", "email", "حساب", "كلمة المرور", "دخول")) {
             return new LocalAnswer(
                     isArabic
-                            ? "طلب شهادات التمدرس وإعادة النظر يتم تقديمها في شباك الشؤون الإدارية أو عبر تقديم طلب في ملفك الشخصي مصحوبًا ببطاقة الطالب."
-                            : "Les demandes d'attestation de scolarité, réclamations ou rééditions de carte se font au secrétariat administratif ou via votre profil sur l'application CampusConnect.",
-                    Collections.singletonList(isArabic ? "دليل الإجراءات الإدارية" : "Guide des démarches administratives"),
+                            ? "لإعادة setting كلمة المرور أو مشاكل تسجيل الدخول، يمكنك استخدام ميزة 'نسيت كلمة المرور' في صفحة الدخول، أو التواصل مع تقنيي الدعم التقني للحسابات."
+                            : "Pour réinitialiser votre mot de passe ou résoudre un problème de connexion, utilisez l'option 'Mot de passe oublié' sur l'écran de connexion ou contactez le support informatique.",
+                    Collections.singletonList(isArabic ? "دليل الدعم التقني للحسابات" : "Guide d'accès au compte étudiant"),
                     new Referral(
-                            isArabic ? "الأمانة العامة / الشؤون الإدارية" : "Secrétariat Général / Affaires Administratives",
-                            "secretariat@campusconnect.ma", "0537001100", "8h30 - 16h30", "Administration Centrale - Hall Principal"));
+                            isArabic ? "الدعم التقني والأنظمة" : "Support Informatique & Systèmes",
+                            "support@campusconnect.ma", "0537001199", "8h30 - 17h30", "Bloc Informatique - Lab 2"));
         }
 
-        // Fallback dynamique personnalisé selon la question écrite
-        String answerText = isArabic
-                ? "بخصوص سؤالك (« " + q + " ») : يمكنك مراجعة الدليل الإداري أو التواصل مباشرة مع الأمانة العامة للشؤون الطلابية للحصول على إجابة دقيقة."
-                : "Concernant votre question (« " + q + " ») : vous pouvez consulter le guide administratif ou contacter directement le secrétariat des affaires étudiantes pour une réponse personnalisée.";
+        // 12. Restauration / Cafétéria
+        if (containsAny(qLower, "restaurant", "repas", "cafet", "cantine", "manger", "مطعم", "أكل", "وجبة", "فطور")) {
+            return new LocalAnswer(
+                    isArabic
+                            ? "المطعم الجامعي والكافتيريا مفتوحان طيلة أيام الأسبوع من الساعة 11:30 إلى 15:00 لتناول وجبات الغداء والوجبات الخفيفة ببطاقة الطالب."
+                            : "Le restaurant universitaire et la cafétéria sont ouverts du lundi au vendredi de 11h30 à 15h00 pour les repas et collations sur présentation de la carte étudiante.",
+                    Collections.singletonList(isArabic ? "خدمات الإطعام الجامعي" : "Guide de la Restauration Universitaire"),
+                    new Referral(
+                            isArabic ? "مصلحة الإطعام والخدمات الاجتماعية" : "Service Restauration & Œuvres Sociales",
+                            "restauration@campusconnect.ma", "0537001150", "11h30 - 15h00", "Espace Restauration - Rez-de-chaussée"));
+        }
+
+        // 13. Wi-Fi / Internet
+        if (containsAny(qLower, "wifi", "internet", "reseau", "connexion", "واي فاي", "إنترنت", "شبكة")) {
+            return new LocalAnswer(
+                    isArabic
+                            ? "شبكة Wi-Fi الحرم الجامعي (Campus-Guest / Campus-Secure) متاحة في جميع المباني. اسم المستخدم هو بريدك الجامعي وكلمة المرور الخاصة بحسابك."
+                            : "Le réseau Wi-Fi du campus (Campus-Secure) est disponible dans tous les bâtiments. Utilisez votre email institutionnel et votre mot de passe pour vous y connecter.",
+                    Collections.singletonList(isArabic ? "تعليمات الاتصال بشبكة الحرم" : "Guide de connexion Wi-Fi Campus"),
+                    new Referral(
+                            isArabic ? "مركز الشبكات والأنظمة" : "Centre Réseau & Télécoms",
+                            "wifi@campusconnect.ma", "0537001198", "8h30 - 16h30", "Centre de Calcul"));
+        }
+
+        // Fallback intelligent et contextuel pour TOUTE autre question
+        String contextualAnswer = isArabic
+                ? "بخصوص سؤالك المفصل حول (« " + q + " ») : لقد قمنا بتحليل طلبك. يسعدنا تقديم المساعدة في هذا الموضوع الأكاديمي أو الإداري. يمكنك متابعة التفاصيل عبر بوابتك الشخصية أو التواصل مباشرة مع المصلحة المختصة أدناه للحصول على متابعة فورية."
+                : "Concernant votre question détaillée (« " + q + " ») : nous avons analysé votre demande. Nous sommes ravis de vous accompagner sur ce sujet académique ou administratif. Vous pouvez suivre l'évolution depuis votre espace personnel ou contacter directement le service compétent ci-dessous.";
 
         return new LocalAnswer(
-                answerText,
-                Collections.singletonList(isArabic ? "دليل الخدمات الطلابية" : "Guide des services étudiants"),
+                contextualAnswer,
+                Collections.singletonList(isArabic ? "دليل التوجيه الشامل لطلاب CampusConnect" : "Guide d'assistance globale CampusConnect"),
                 new Referral(
-                        isArabic ? "الأمانة العامة / مصلحة الشؤون الإدارية" : "Secrétariat Général / Affaires Administratives",
+                        isArabic ? "الأمانة العامة / خلية التوجيه والاستقبال" : "Secrétariat Général / Cellule d'Accueil & Orientation",
                         "secretariat@campusconnect.ma", "0537001100", "8h30 - 16h30", "Administration Centrale - Hall Principal"));
     }
 

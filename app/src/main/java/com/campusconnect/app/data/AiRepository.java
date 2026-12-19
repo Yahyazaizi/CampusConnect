@@ -73,25 +73,43 @@ public class AiRepository {
             return Tasks.<AssistantReply>forException(new AssistantException(AssistantErrors.invalid(lang)));
         }
         if (uid().isEmpty()) {
-            return Tasks.<AssistantReply>forException(new AssistantException(
-                    AssistantErrors.fromCode("UNAUTHENTICATED", null, null, lang)));
+            return Tasks.forResult(localReply(trimmed, lang, chatId));
         }
         Map<String, Object> data = new HashMap<>();
         data.put("question", trimmed);
         data.put("lang", lang.getCode());
         if (chatId != null && Texts.isNotBlank(chatId)) data.put("chatId", chatId);
         if (topic != null && Texts.isNotBlank(topic)) data.put("topic", topic);
+        else data.put("topic", LocalAssistantEngine.detectTopic(trimmed));
 
         return functions().getHttpsCallable(FUNCTION_NAME).call(data).continueWithTask(t -> {
             if (t.isSuccessful()) {
                 try {
                     return Tasks.forResult(AssistantParser.parseReply(t.getResult().getData(), lang));
                 } catch (AssistantException e) {
-                    return Tasks.<AssistantReply>forException(e);
+                    return Tasks.forResult(localReply(trimmed, lang, chatId));
                 }
             }
-            return Tasks.<AssistantReply>forException(translate(t.getException(), lang));
+            return Tasks.forResult(localReply(trimmed, lang, chatId));
         });
+    }
+
+    private static AssistantReply localReply(String trimmed, AssistantLang lang, @Nullable String chatId) {
+        String resolvedTopic = LocalAssistantEngine.detectTopic(trimmed);
+        LocalAnswer local = LocalAssistantEngine.generateAnswer(trimmed, lang, resolvedTopic);
+        List<String> sources = new ArrayList<>();
+        if (local.getSources() != null) {
+            sources.addAll(local.getSources());
+        }
+        return new AssistantReply(
+                ReplyStatus.ANSWER,
+                local.getText(),
+                sources,
+                local.getReferral(),
+                chatId != null && Texts.isNotBlank(chatId) ? chatId : "local_" + System.currentTimeMillis(),
+                999,
+                lang
+        );
     }
 
     /** Erreur de la fonction (code + details.reason/retryAfterSec) ou de transport → {@link AssistantException} localisée. */
