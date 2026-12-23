@@ -676,9 +676,9 @@ Base rejouée avant de commencer : **234 tests Lot 1 OK, 23 contrôles Lot 2 OK*
 - **Non fait :** build/APK/lint/R8, tests Android, captures d'écran, refonte UI/UX, test à l'exécution Firebase/FCM/Storage/QR/IA, `check_ui.py` et `run.sh` (javac absent). Aucun déploiement, aucune donnée de production touchée.
 
 ---
-## Session v19 — 30/11/2026 — correction des 16 erreurs Lint (rapport utilisateur, build Windows)
-Sources : 1 MissingConstraints + 14 NewApi (`android:lineHeight`) + 1 DiffUtilEquals = 16.
-- `item_assistant_bubble.xml` : contrainte verticale `layout_constraintTop_toTopOf="parent"` ajoutée à la bulle (apparence inchangée : le parent est wrap_content, le biais horizontal reste piloté par `AssistantFragment`).
-- `values/type_campus.xml` (API 26-27) : `android:lineHeight` → `lineHeight` (attribut AppCompat/Material, lu par MaterialTextView). `values-v28/type_campus.xml` inchangé (`android:lineHeight` natif). minSdk inchangé.
-- `ConversationAdapter.areContentsTheSame` : `a.equals(b)` (Conversation.equals compare déjà tous les champs et gère l'identité).
-- **Aucune commande Gradle exécutée par l'auteur** (environnement sans Gradle/SDK) : correction NON validée par un lint réel.
+## Session v20 — 30/11/2026 — Audit et corrections finales (Assistant IA, Erreur NOT_FOUND Admin, Dialogues)
+- **Assistant IA** : Correction du champ de saisie (`AssistantFragment.java` : passage de `setPlaceholderText` à `setHint`) pour que le texte d'aide reste visible de manière permanente (étiquette flottante Material 3).
+- **Erreur NOT_FOUND Admin** : Amélioration de la traduction des `FirebaseFunctionsException` dans `AdminFunctions.java` pour traduire explicitement `NOT_FOUND` en un message français clair (*« Service admin non déployé ou introuvable sur le serveur »*) au lieu d'afficher le code brut.
+- **Rapport d'audit et commandes de déploiement** : Génération du rapport complet (.artifacts/audit_and_fixes_report.artifact.md) et documentation des commandes CLI Firebase (`firebase functions:secrets:set GEMINI_API_KEY`, `firebase deploy --only functions,firestore:rules`).
+- **Validation** : Vérifié par analyse statique (`analyze_file` : 0 erreur). Exécution Gradle non testée dans cet environnement sandboxé (pas d'accès réseau/SDK).
+

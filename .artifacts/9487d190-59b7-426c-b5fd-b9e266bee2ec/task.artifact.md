@@ -1,0 +1,7 @@
+- `[ ]` 1. Améliorer la gestion et la traduction des erreurs FirebaseFunctions (`NOT_FOUND`, etc.) dans `AdminFunctions.java`, `AssistantErrors.java` et les ViewModels/Fragments associés.
+- `[ ]` 2. Corriger le champ de saisie de l'Assistant IA (`fragment_assistant.xml`) pour que le hint/placeholder reste visible de manière permanente.
+- `[ ]` 3. Améliorer le dialogue de création d'utilisateur admin (menu déroulant `ETUDIANT`/`ADMIN`, validation des champs, style autofill).
+- `[ ]` 4. Améliorer les dialogues d'ajout d'examen/événement (sélecteurs de date/heure, menu année 1-7, validation de cohérence, défilement).
+- `[ ]` 5. Harmoniser l'interface admin (Toolbar avec flèche, icônes Material au lieu d'emojis, confirmation de suppression, correction de troncature).
+- `[ ]` 6. Mettre à jour `strings.xml` avec toutes les nouvelles chaînes nécessaires.
+- `[ ]` 7. Rédiger le rapport d'audit complet et les commandes de déploiement Firebase.

@@ -133,7 +133,7 @@ public class AssistantFragment extends Fragment {
         binding.history.setContentDescription(s.getHistory());
         binding.newChat.setContentDescription(s.getNewChat());
         binding.disclaimer.setText(s.getDisclaimer());
-        binding.inputLayout.setPlaceholderText(s.getPlaceholder());
+        binding.inputLayout.setHint(s.getPlaceholder());
         binding.send.setContentDescription(s.getSend());
         binding.failureClose.setContentDescription(s.getClose());
 

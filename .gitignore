@@ -23,3 +23,23 @@ google-services.json
 *.log
 .DS_Store
 app/google-services.json
+
+# Secrets Firebase
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+server/node_modules/
+
+# Android
+.gradle/
+**/build/
+local.properties
+
+# IDE
+.idea/
+.vscode/

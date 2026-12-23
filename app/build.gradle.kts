@@ -47,9 +47,11 @@ android {
         // Ce n'est pas un secret ; aucune clé d'API n'est embarquée dans l'application.
         debug {
             buildConfigField("String", "REST_BASE_URL", "\"${restUrl("campus.restBaseUrl.debug", "campus.restBaseUrl")}\"")
+            buildConfigField("String", "ADMIN_BACKEND_URL", "\"${restUrl("campus.adminBackendUrl", "campus.adminBackendUrl")}\"")
         }
         release {
             buildConfigField("String", "REST_BASE_URL", "\"${restUrl("campus.restBaseUrl", "campus.restBaseUrl")}\"")
+            buildConfigField("String", "ADMIN_BACKEND_URL", "\"${restUrl("campus.adminBackendUrl", "campus.adminBackendUrl")}\"")
             isMinifyEnabled = true
             isShrinkResources = true
             signingConfig = signingConfigs.findByName("release")

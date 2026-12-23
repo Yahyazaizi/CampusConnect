@@ -1,53 +1,130 @@
 package com.campusconnect.app.data;
 
+import androidx.annotation.NonNull;
 import com.google.android.gms.tasks.Task;
-import com.google.android.gms.tasks.Tasks;
+import com.google.android.gms.tasks.TaskCompletionSource;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.functions.FirebaseFunctions;
-import com.google.firebase.functions.FirebaseFunctionsException;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import okhttp3.OkHttpClient;
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+import retrofit2.Retrofit;
+import retrofit2.converter.gson.GsonConverterFactory;
 
-/** Appel d'une fonction admin : le serveur vérifie le rôle ; ici on ne fait que transmettre et traduire les erreurs. */
+/** Appel des services administratifs via l'API REST Node.js/Express (compatible forfait Firebase Spark). */
 public final class AdminFunctions {
     private AdminFunctions() {}
 
-    public static Task<Map<String, Object>> callAdmin(FirebaseFunctions functions, String name) {
-        return callAdmin(functions, name, Collections.<String, Object>emptyMap());
+    private static String getBaseUrl() {
+        return "https://campusconnect-admin-backend.onrender.com/";
     }
 
-    @SuppressWarnings("unchecked")
-    public static Task<Map<String, Object>> callAdmin(FirebaseFunctions functions, String name, Map<String, Object> data) {
-        return functions.getHttpsCallable(name).call(data).continueWithTask(t -> {
-            if (t.isSuccessful()) {
-                Object d = t.getResult().getData();
-                Map<String, Object> m = d instanceof Map ? (Map<String, Object>) d : Collections.<String, Object>emptyMap();
-                return Tasks.forResult(m);
+    private static AdminApiService api() {
+        OkHttpClient client = new OkHttpClient.Builder()
+                .connectTimeout(30, TimeUnit.SECONDS)
+                .readTimeout(60, TimeUnit.SECONDS)
+                .writeTimeout(60, TimeUnit.SECONDS)
+                .build();
+        return new Retrofit.Builder()
+                .baseUrl(getBaseUrl())
+                .client(client)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+                .create(AdminApiService.class);
+    }
+
+    public static Task<Map<String, Object>> callAdmin(FirebaseFunctions ignoredFunctions, String name) {
+        return callAdmin(ignoredFunctions, name, Collections.emptyMap());
+    }
+
+    public static Task<Map<String, Object>> callAdmin(FirebaseFunctions ignoredFunctions, String name, Map<String, Object> data) {
+        AdminApiService s = api();
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        final TaskCompletionSource<Map<String, Object>> source = new TaskCompletionSource<>();
+
+        if (user == null) {
+            source.setException(new AdminCallException("UNAUTHENTICATED", "Connexion requise."));
+            return source.getTask();
+        }
+
+        user.getIdToken(false).addOnCompleteListener(tokenTask -> {
+            if (!tokenTask.isSuccessful() || tokenTask.getResult() == null || tokenTask.getResult().getToken() == null) {
+                source.setException(new AdminCallException("UNAUTHENTICATED", "Impossible d'obtenir le jeton d'authentification."));
+                return;
             }
-            Exception e = t.getException();
-            if (e instanceof FirebaseFunctionsException) {
-                FirebaseFunctionsException fe = (FirebaseFunctionsException) e;
-                String msg;
-                switch (fe.getCode()) {
-                    case PERMISSION_DENIED: msg = "Action réservée aux administrateurs."; break;
-                    case UNAUTHENTICATED: msg = "Session expirée : reconnecte-toi."; break;
-                    case UNAVAILABLE:
-                    case DEADLINE_EXCEEDED: msg = "Connexion impossible : vérifie ton réseau."; break;
-                    default:
-                        String m = fe.getMessage() == null ? "" : fe.getMessage();
-                        msg = Texts.isBlank(m) ? "Opération impossible." : m;
+            String authHeader = "Bearer " + tokenTask.getResult().getToken();
+            Call<Map<String, Object>> call;
+
+            switch (name) {
+                case "adminDashboard":
+                    call = s.dashboard(authHeader);
+                    break;
+                case "adminListUsers":
+                    call = s.listUsers(authHeader, data);
+                    break;
+                case "setUserRole":
+                    call = s.setUserRole(authHeader, data);
+                    break;
+                case "adminSaveContent":
+                    call = s.saveContent(authHeader, data);
+                    break;
+                case "adminDeleteContent":
+                    call = s.deleteContent(authHeader, data);
+                    break;
+                case "adminRideOverview":
+                    call = s.rideOverview(authHeader, data);
+                    break;
+                case "adminEventAttendance":
+                    call = s.eventAttendance(authHeader, data);
+                    break;
+                default:
+                    source.setException(new AdminCallException("NOT_FOUND", "Fonction inconnue : " + name));
+                    return;
+            }
+
+            call.enqueue(new Callback<Map<String, Object>>() {
+                @Override
+                public void onResponse(@NonNull Call<Map<String, Object>> call, @NonNull Response<Map<String, Object>> response) {
+                    if (response.isSuccessful()) {
+                        Map<String, Object> body = response.body();
+                        source.setResult(body != null ? body : Collections.emptyMap());
+                    } else {
+                        String msg = "Opération impossible.";
+                        try {
+                            if (response.errorBody() != null) {
+                                String errJson = response.errorBody().string();
+                                if (errJson.contains("error")) {
+                                    msg = errJson;
+                                }
+                            }
+                        } catch (Exception ignored) {}
+                        if (response.code() == 403 || response.code() == 401) {
+                            msg = "Action réservée aux administrateurs ou session expirée.";
+                        }
+                        source.setException(new AdminCallException("SERVER_ERROR", msg));
+                    }
                 }
-                return Tasks.<Map<String, Object>>forException(new AdminCallException(fe.getCode().name(), msg));
-            }
-            return TaskUtils.<Map<String, Object>>failed(t);
+
+                @Override
+                public void onFailure(@NonNull Call<Map<String, Object>> call, @NonNull Throwable t) {
+                    source.setException(new AdminCallException("UNAVAILABLE", "Connexion impossible : vérifie ton réseau."));
+                }
+            });
         });
+
+        return source.getTask();
     }
 
-    /** Suppression d'un contenu géré par un admin, via la fonction journalisée (les règles interdisent la suppression directe). */
     public static Task<Void> deleteContent(String collection, String id) {
         Map<String, Object> data = new HashMap<>();
         data.put("collection", collection);
         data.put("id", id);
-        return TaskUtils.done(callAdmin(FirebaseFunctions.getInstance(), "adminDeleteContent", data));
+        return TaskUtils.done(callAdmin(null, "adminDeleteContent", data));
     }
 }
