@@ -22,7 +22,7 @@ public final class AdminFunctions {
     private AdminFunctions() {}
 
     private static String getBaseUrl() {
-        return "https://campusconnect-admin-backend.onrender.com/";
+        return "https://campusconnect.vercel.app/";
     }
 
     private static AdminApiService api() {
