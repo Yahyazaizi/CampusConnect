@@ -22,7 +22,7 @@ public final class AdminFunctions {
     private AdminFunctions() {}
 
     private static String getBaseUrl() {
-        return "https://campusconnect.vercel.app/";
+        return "https://campusconnect-1sqf.vercel.app/";
     }
 
     private static AdminApiService api() {
